@@ -1,0 +1,14 @@
+name: Staging
+on:
+  push:
+    branches: [develop]
+
+jobs:
+  staging:
+    uses: pmermel/vibe-framework/.github/workflows/reusable-staging.yml@v1
+    with:
+      app_name: vibe-walkthrough-01
+      resource_group: vibe-walkthrough-01-rg
+      staging_app: vibe-walkthrough-01-staging
+      registry: vibewalkthrough01acr
+    secrets: inherit
